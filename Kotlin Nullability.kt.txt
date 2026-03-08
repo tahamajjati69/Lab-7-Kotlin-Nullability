@@ -1,0 +1,28 @@
+data class Student(val fullName: String, var id: Int, var grade: Double)
+
+val students = listOf(
+    Student("Taha", 1, 140.0),
+    Student("Mohamed", 2, 120.0),
+    Student("Hamza", 3, 150.0),
+    Student("Ayman", 4, 130.0)
+)
+
+fun getStudentById(id: Int): Student? {
+    return students.find { it.id == id }
+}
+
+fun searchStudents(name: String): Student? {
+    return students.find { it.fullName.lowercase() == name.lowercase() }
+}
+
+fun main() {
+
+    println("Please, enter the student's ID")
+    val id = 1
+    println(getStudentById(id) ?: "Student not found")
+
+    println("Please, Enter the student's name")
+    val name = "Taha"
+    println(searchStudents(name) ?: "the student is not found")
+
+}
